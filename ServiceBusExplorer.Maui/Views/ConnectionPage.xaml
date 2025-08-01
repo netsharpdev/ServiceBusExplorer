@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="ServiceBusExplorer.Maui.Views.ConnectionPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ServiceBusExplorer.Maui.ViewModels"
+             x:DataType="viewmodels:ConnectionViewModel"
+             Title="Service Bus Connection">
+
+    <ScrollView>
+        <Grid Padding="20" RowSpacing="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Connection Status -->
+            <Frame Grid.Row="0" BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}" Padding="15">
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Label Text="Status:" FontAttributes="Bold" VerticalOptions="Center" />
+                    <Label Text="{Binding ConnectionStatus}" VerticalOptions="Center" />
+                    <ActivityIndicator IsVisible="{Binding IsConnecting}" IsRunning="{Binding IsConnecting}" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Connection String Input -->
+            <StackLayout Grid.Row="1" Spacing="10">
+                <Label Text="Connection String:" FontAttributes="Bold" />
+                <Editor x:Name="ConnectionStringEditor" 
+                        Text="{Binding ConnectionString}" 
+                        Placeholder="Enter your Service Bus connection string here..."
+                        HeightRequest="100" />
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Button Text="Connect" 
+                            Command="{Binding ConnectCommand}" 
+                            IsEnabled="{Binding IsConnecting, Converter={StaticResource InvertedBoolConverter}}"
+                            BackgroundColor="{StaticResource ServiceBusGreen}"
+                            HorizontalOptions="FillAndExpand" />
+                    <Button Text="Disconnect" 
+                            Command="{Binding DisconnectCommand}" 
+                            IsEnabled="{Binding IsConnected}"
+                            BackgroundColor="{StaticResource Gray500}"
+                            HorizontalOptions="FillAndExpand" />
+                </StackLayout>
+            </StackLayout>
+
+            <!-- Save Connection String -->
+            <StackLayout Grid.Row="2" Spacing="10">
+                <Label Text="Save Connection String:" FontAttributes="Bold" />
+                <Entry x:Name="ConnectionNameEntry" 
+                       Text="{Binding ConnectionName}" 
+                       Placeholder="Enter a name for this connection..." />
+                <Button Text="Save Connection" 
+                        Command="{Binding SaveConnectionStringCommand}"
+                        BackgroundColor="{StaticResource AzureBlue}" />
+            </StackLayout>
+
+            <!-- Saved Connections -->
+            <StackLayout Grid.Row="3" Spacing="10">
+                <Label Text="Saved Connections:" FontAttributes="Bold" />
+                <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}" Padding="10">
+                    <CollectionView ItemsSource="{Binding SavedConnectionStrings}" HeightRequest="150">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="{x:Type x:String}">
+                                <Grid Padding="5" ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Text="{Binding}" VerticalOptions="Center" />
+                                    <Button Grid.Column="1" 
+                                            Text="Load" 
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ConnectionViewModel}}, Path=LoadConnectionStringCommand}"
+                                            CommandParameter="{Binding}"
+                                            BackgroundColor="{StaticResource Primary}"
+                                            FontSize="12"
+                                            Padding="10,5" />
+                                    <Button Grid.Column="2" 
+                                            Text="Delete" 
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ConnectionViewModel}}, Path=DeleteConnectionStringCommand}"
+                                            CommandParameter="{Binding}"
+                                            BackgroundColor="{StaticResource Gray500}"
+                                            FontSize="12"
+                                            Padding="10,5" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                        <CollectionView.EmptyView>
+                            <Label Text="No saved connections" 
+                                   HorizontalOptions="Center" 
+                                   VerticalOptions="Center"
+                                   TextColor="{StaticResource Gray500}" />
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+                </Frame>
+            </StackLayout>
+
+            <!-- Instructions -->
+            <StackLayout Grid.Row="4" Spacing="10" VerticalOptions="Start">
+                <Label Text="Instructions:" FontAttributes="Bold" />
+                <Label Text="1. Enter your Azure Service Bus connection string in the text area above." FontSize="12" />
+                <Label Text="2. Click 'Connect' to establish a connection to your Service Bus namespace." FontSize="12" />
+                <Label Text="3. Optionally, save your connection string with a friendly name for future use." FontSize="12" />
+                <Label Text="4. Use the saved connections list to quickly load previously saved connection strings." FontSize="12" />
+            </StackLayout>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

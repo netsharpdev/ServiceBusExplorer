@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="ServiceBusExplorer.Maui.Views.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ServiceBusExplorer.Maui.ViewModels"
+             x:DataType="viewmodels:MainViewModel"
+             Title="Service Bus Explorer">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30,0" VerticalOptions="Center">
+
+            <Image
+                Source="dotnet_bot.png"
+                SemanticProperties.Description="Cute dot net bot waving hi to you!"
+                HeightRequest="200"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="WelcomeLabel"
+                Text="Welcome to Service Bus Explorer MAUI!"
+                SemanticProperties.HeadingLevel="Level1"
+                FontSize="32"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="DescriptionLabel"
+                Text="The Service Bus Explorer allows users to connect to a Service Bus namespace and administer messaging entities in an easy manner. The tool provides advanced features like import/export functionality or the ability to test topic, queues, subscriptions, relay services, notification hubs and events hubs."
+                SemanticProperties.HeadingLevel="Level2"
+                SemanticProperties.Description="Welcome to dot net Multi platform App U I"
+                FontSize="18"
+                HorizontalOptions="Center" />
+
+            <Button
+                x:Name="ConnectBtn"
+                Text="Connect to Service Bus"
+                SemanticProperties.Hint="Connect to Azure Service Bus"
+                Command="{Binding ConnectCommand}"
+                HorizontalOptions="Center" />
+
+            <Button
+                x:Name="ViewQueuesBtn"
+                Text="View Queues"
+                SemanticProperties.Hint="View Service Bus Queues"
+                Command="{Binding ViewQueuesCommand}"
+                HorizontalOptions="Center" />
+
+            <Button
+                x:Name="ViewTopicsBtn"
+                Text="View Topics"
+                SemanticProperties.Hint="View Service Bus Topics"
+                Command="{Binding ViewTopicsCommand}"
+                HorizontalOptions="Center" />
+
+            <Button
+                x:Name="ViewEventHubsBtn"
+                Text="View Event Hubs"
+                SemanticProperties.Hint="View Event Hubs"
+                Command="{Binding ViewEventHubsCommand}"
+                HorizontalOptions="Center" />
+
+            <Button
+                x:Name="ViewNotificationHubsBtn"
+                Text="View Notification Hubs"
+                SemanticProperties.Hint="View Notification Hubs"
+                Command="{Binding ViewNotificationHubsCommand}"
+                HorizontalOptions="Center" />
+
+            <Button
+                x:Name="ViewRelayServicesBtn"
+                Text="View Relay Services"
+                SemanticProperties.Hint="View Relay Services"
+                Command="{Binding ViewRelayServicesCommand}"
+                HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="ServiceBusExplorer.Maui.Views.QueuePage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ServiceBusExplorer.Maui.ViewModels"
+             xmlns:services="clr-namespace:ServiceBusExplorer.Maui.Services"
+             x:DataType="viewmodels:QueueViewModel"
+             Title="Service Bus Queues">
+
+    <Grid Padding="20" RowSpacing="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Toolbar -->
+        <StackLayout Grid.Row="0" Orientation="Horizontal" Spacing="10">
+            <Button Text="Refresh" Command="{Binding RefreshCommand}" BackgroundColor="{StaticResource Primary}" />
+            <Button Text="Create Queue" Command="{Binding CreateQueueCommand}" BackgroundColor="{StaticResource ServiceBusGreen}" />
+            <ActivityIndicator IsVisible="{Binding IsLoading}" IsRunning="{Binding IsLoading}" />
+        </StackLayout>
+
+        <!-- Queues List -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Queues}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="services:QueueInfo">
+                    <Grid Padding="10" RowSpacing="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        
+                        <Label Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding Status}" FontSize="12" TextColor="{StaticResource Gray500}" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="{Binding MessageCount, StringFormat='Messages: {0}'}" FontSize="12" />
+                        
+                        <Button Grid.Row="0" Grid.RowSpan="3" Grid.Column="1" 
+                                Text="Delete" 
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:QueueViewModel}}, Path=DeleteQueueCommand}"
+                                CommandParameter="{Binding}"
+                                BackgroundColor="{StaticResource Gray500}"
+                                VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Label Text="No queues found. Click 'Refresh' to load queues or ensure you're connected to a Service Bus namespace." 
+                       HorizontalOptions="Center" 
+                       VerticalOptions="Center"
+                       TextColor="{StaticResource Gray500}" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="ServiceBusExplorer.Maui.Views.SubscriptionPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Service Bus Subscriptions">
+    <StackLayout Padding="20" VerticalOptions="Center">
+        <Label Text="Service Bus Subscriptions" FontSize="24" HorizontalOptions="Center" />
+        <Label Text="Subscription management functionality will be implemented here." HorizontalOptions="Center" />
+    </StackLayout>
+</ContentPage>
